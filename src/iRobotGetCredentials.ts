@@ -91,6 +91,7 @@ type ResolvedIRobotCredentialsConfig = Omit<IRobotCredentialsConfig, 'appId' | '
 export class IRobotCredentials {
   private readonly config: ResolvedIRobotCredentialsConfig;
   private readonly fetchFn: FetchLike;
+  // oxlint-disable-next-line no-unused-private-class-members
   private readonly log = new AnsiLogger({ logName: 'IRobotCredentials', logLevel: LogLevel.DEBUG, logTimestampFormat: TimestampFormat.TIME_MILLIS });
 
   constructor(config: IRobotCredentialsConfig, fetchFn: FetchLike = fetch) {

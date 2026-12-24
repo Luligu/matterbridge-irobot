@@ -246,6 +246,7 @@ export class IRobotMqtt extends EventEmitter {
     if (!this.client) throw new Error('IRobotMqtt: not connected');
     const topicsList = Array.isArray(topics) ? topics : [topics];
     await new Promise<void>((resolve, reject) => {
+      // oxlint-disable-next-line typescript/consistent-return
       this.client?.subscribe(topicsList, { qos: 0 }, (error) => {
         if (error) return reject(error);
         this.config.logger?.debug(`IRobotMqtt subscribed: ${topicsList.join(', ')}`);
@@ -303,6 +304,7 @@ export class IRobotMqtt extends EventEmitter {
         reject(new Error(`IRobotMqtt publish timeout after ${this.config.publishTimeoutMs}ms (${command})`));
       }, this.config.publishTimeoutMs);
 
+      // oxlint-disable-next-line typescript/consistent-return
       this.client?.publish(this.config.commandTopic, payload, { qos: this.config.commandQos, retain: false }, (error) => {
         clearTimeout(timeoutId);
         if (error) return reject(error);
